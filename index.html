@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMI-Bites - Premium Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="main.css"> 
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-utensils"></i>
+            TIMI<span>Bites</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="cart-btn" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <!-- Hero Slideshow -->
+    <section class="hero" id="home">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1200&q=80" alt="Risotto">
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <h2>Truffle Mushroom Risotto</h2>
+                    <p>Creamy Arborio rice with wild mushrooms, truffle oil, and aged parmesan</p>
+                    <span class="slide-price">₦12,500</span>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80" alt="Salmon">
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <h2>Grilled Salmon Steak</h2>
+                    <p>Atlantic salmon with lemon butter sauce and seasonal vegetables</p>
+                    <span class="slide-price">₦15,000</span>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=80" alt="Pizza">
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <h2>Classic Margherita Pizza</h2>
+                    <p>San Marzano tomatoes, fresh mozzarella, basil on wood-fired crust</p>
+                    <span class="slide-price">₦9,800</span>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Burger">
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <h2>Wagyu Beef Burger</h2>
+                    <p>Premium wagyu patty, brioche bun, caramelized onions, truffle mayo</p>
+                    <span class="slide-price">₦11,500</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="slide-arrow prev" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slide-arrow next" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="slide-nav">
+            <button class="slide-dot active" onclick="goToSlide(0)"></button>
+            <button class="slide-dot" onclick="goToSlide(1)"></button>
+            <button class="slide-dot" onclick="goToSlide(2)"></button>
+            <button class="slide-dot" onclick="goToSlide(3)"></button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2>Our Menu</h2>
+            <p>Handcrafted dishes made with love and the freshest ingredients</p>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterMenu('All')">All</button>
+            <button class="tab-btn" onclick="filterMenu('African')">African</button>
+            <button class="tab-btn" onclick="filterMenu('Mains')">Mains</button>
+            <button class="tab-btn" onclick="filterMenu('Pizza')">Pizza</button>
+            <button class="tab-btn" onclick="filterMenu('Burgers')">Burgers</button>
+            <button class="tab-btn" onclick="filterMenu('Asian')">Asian</button>
+            <button class="tab-btn" onclick="filterMenu('Desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Dishes will be rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>About TIMI-Bite</h2>
+                <p>We celebrate authentic African flavors and global comfort food, prepared fresh daily with locally sourced ingredients and delivered with warm hospitality.</p>
+                <ul class="about-points">
+                    <li><i class="fas fa-check-circle"></i> Freshly cooked meals every day</li>
+                    <li><i class="fas fa-check-circle"></i> Quick delivery across Lagos</li>
+                    <li><i class="fas fa-check-circle"></i> Friendly customer support 24/7</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h3>Why Guests Love Us</h3>
+                <div class="stat"><span>Average Rating</span><strong>4.9/5</strong></div>
+                <div class="stat"><span>Orders Daily</span><strong>250+</strong></div>
+                <div class="stat"><span>Delivery Time</span><strong>30 mins</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Hungry?</h2>
+        <p>Order now and get 20% off your first order! Use code FIRST20</p>
+        <a href="#menu" class="cta-btn">Order Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    TIMI<span>Bites</span>
+                </a>
+                <p>Serving happiness on a plate since 2015. We use only the freshest ingredients sourced from local farms to create unforgettable dining experiences.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://wa.me/2348100000000" target="_blank"><i class="fab fa-whatsapp"></i> Customer Care</a></li>
+                    <li><a href="#contact"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    <li><a href="#contact"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                    <li><a href="#contact"><i class="fas fa-file-contract"></i> Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><a href="https://wa.me/2348100000000" target="_blank"><i class="fas fa-phone"></i> +234 810 000 0000</a></li>
+                    <li><a href="mailto:hello@savorybites.com"><i class="fas fa-envelope"></i> hello@TIMI-Bite.com</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=Lagos+Island,+Nigeria" target="_blank"><i class="fas fa-map-marker-alt"></i> 12 Adeola Odeku, Lagos Island</a></li>
+                    <li><a href="#contact"><i class="fas fa-clock"></i> Mon-Sun: 10AM - 11PM</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> TIMI-Bite. All rights reserved. Crafted with <i class="fas fa-heart" style="color: var(--primary);"></i> for food lovers. <br>Designed by TimsTech</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span class="total-price" id="cartTotal">₦0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">
+                Proceed to Checkout <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal - Customer Details -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('checkoutModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Delivery Details</h2>
+            
+            <div class="order-summary-box">
+                <h4>Order Summary</h4>
+                <div id="checkoutSummary"></div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">₦0.00</span>
+                </div>
+            </div>
+
+            <form id="detailsForm" onsubmit="showAccountDetails(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="custName" required placeholder="John Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="custPhone" required placeholder="+1 234 567 890">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="custEmail" required placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <textarea id="custAddress" required placeholder="123 Main Street, City, State"></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Order Notes (Optional)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-sticky-note"></i>
+                        <textarea id="custNotes" placeholder="Any special instructions..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Continue to Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Account Details Modal -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('accountModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Payment Details</h2>
+            
+            <div class="amount-due">
+                <p>Amount to Pay</p>
+                <div class="amount" id="accountAmount">₦0.00</div>
+            </div>
+
+            <div class="account-card">
+                <h3><i class="fas fa-university"></i> Bank Transfer</h3>
+                <div class="account-row">
+                    <span>Bank Name</span>
+                    <span>First Bank</span>
+                </div>
+                <div class="account-row">
+                    <span>Account Number</span>
+                    <span>1234567890</span>
+                </div>
+                <div class="account-row">
+                    <span>Account Name</span>
+                    <span>TIMI-Bite Restaurant</span>
+                </div>
+                <div class="account-row">
+                    <span>IFSC Code</span>
+                    <span>FNB0012345</span>
+                </div>
+                <div class="account-row">
+                    <span>UPI ID</span>
+                    <span>TIMI-Bites@upi</span>
+                </div>
+            </div>
+
+            <button class="paid-btn" onclick="confirmPayment()">
+                <i class="fas fa-check-circle"></i> I Have Paid
+            </button>
+            <p style="text-align: center; margin-top: 15px; font-size: 13px; color: var(--gray);">
+                Clicking confirms your payment and sends the order
+            </p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Order Placed!</h2>
+            <p>Your order has been received. Please send the confirmation via WhatsApp or Email.</p>
+            
+            <div class="action-buttons">
+                <button class="action-btn whatsapp-btn" onclick="sendWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="action-btn email-btn" onclick="sendEmail()">
+                    <i class="fas fa-envelope"></i> Email
+                </button>
+            </div>
+            
+            <button class="done-btn" onclick="finishOrder()">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Added to cart!</span>
+    </div>
+
+    <a class="live-chat-btn" href="https://wa.me/2348100000000" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        Live Chat
+    </a>
+
+    <script src="main.js"></script>
+</body>
+</html>
